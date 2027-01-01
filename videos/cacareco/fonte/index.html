@@ -1,0 +1,147 @@
+<!DOCTYPE html><meta charset=utf-8><style>
+@font-face{font-family:B;src:url(b.woff2);}@font-face{font-family:R;src:url(r.woff2);}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#000;font:11px R;color:#000}
+#stage{position:absolute;inset:0;overflow:hidden;background:#004a4a}
+#cam{position:absolute;left:0;top:0;width:432px;height:768px;transform-origin:0 0}
+#desk{position:absolute;inset:-500px;background:#008080}
+.abs{position:absolute}
+.out{background:#c0c0c0;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf}
+.in{background:#fff;box-shadow:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a}
+.win{position:absolute;padding:3px;transform-origin:50% 50%}
+.tb{height:18px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-family:B,R;display:flex;align-items:center;padding:0 2px 0 4px;white-space:nowrap;overflow:hidden}
+.tb i{font-style:normal;margin-left:auto;display:flex;gap:2px}
+.tb i b{width:16px;height:14px;background:#c0c0c0;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080;color:#000;font:11px/12px R;text-align:center}
+.menu{padding:3px 6px;white-space:pre}
+.btn{position:absolute;height:23px;text-align:center;line-height:23px;min-width:75px}
+.btn.dn{box-shadow:inset 1px 1px #0a0a0a,inset -1px -1px #fff,inset 2px 2px #808080}
+.ico{position:absolute;width:72px;text-align:center;color:#fff}
+.ico svg{display:block;margin:0 auto 4px;width:36px;height:36px}
+.ico span{padding:1px 2px}.ico.sel span{background:#000080;outline:1px dotted #ff0}
+.ico.sel svg{filter:brightness(.6) sepia(1) hue-rotate(190deg) saturate(3)}
+#task{position:absolute;left:0;right:0;bottom:0;height:28px;z-index:900}
+#cap{position:absolute;left:40px;right:40px;top:1385px;text-align:center;font:98px/108px B,R;color:#fff;-webkit-text-stroke:16px #000;paint-order:stroke fill;z-index:50}
+#cap em{font-style:normal;color:#ffe600}
+#scan{position:absolute;inset:0;z-index:60;background:repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 2px,transparent 2px 5px);}
+#vig{position:absolute;inset:0;z-index:61;background:radial-gradient(ellipse at 50% 45%,transparent 60%,rgba(0,0,0,.38))}
+.full{position:absolute;inset:0;z-index:40;display:none}
+.zr{position:absolute;border:2px solid #fff;outline:1px solid #000;mix-blend-mode:difference;display:none;z-index:800}
+pre{font:inherit}
+</style>
+<svg width=0 height=0 style="position:absolute"><defs>
+<filter id=mb x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id=mbg stdDeviation="0 0"/></filter>
+<symbol id=rh viewBox="0 0 260 170"><g stroke="#000" stroke-width=5 stroke-linejoin=round stroke-linecap=round>
+<path fill="#9a9a9a" d="M14 88 L30 44 L44 74 L54 58 L62 74 L84 58 L82 38 L96 46 L106 36 L112 56 C140 42 190 38 220 56 C240 68 244 92 238 112 L236 156 L206 156 L204 122 C180 130 150 130 132 124 L130 156 L100 156 L98 122 C82 122 74 118 66 112 C48 118 28 116 20 108 Z"/>
+<path fill="none" d="M112 56 C104 76 108 100 98 122 M204 122 C200 104 206 88 214 78 M238 76 C250 82 252 94 248 106 M24 100 L42 100"/></g><circle cx=68 cy=86 r=5 /></symbol>
+<symbol id=exe viewBox="0 0 36 36"><path fill="#fff" stroke="#000" stroke-width=2 d="M4 3h28v30H4z"/><path fill="#000080" d="M5 4h26v6H5z"/><path fill="#d00" d="M9 21h4v9H9z"/><path fill="#0a0" d="M16 26h4v4h-4z"/><path fill="#fc0" d="M23 24h4v6h-4z"/></symbol>
+<symbol id=fold viewBox="0 0 36 36"><path fill="#ffd94a" stroke="#000" stroke-width=2 d="M2 30V8h12l3 4h17v18z"/><path stroke="#fff" stroke-width=2 d="M4 15h27"/></symbol>
+<symbol id=bin viewBox="0 0 36 36"><path fill="#c9d2d6" stroke="#000" stroke-width=2 d="M7 10h22l-3 24H10z"/><path fill="#eef" stroke="#000" stroke-width=2 d="M5 6h26v4H5z"/><path stroke="#555" stroke-width=2 d="M13 14l1 16M18 14v16M23 14l-1 16"/></symbol>
+<symbol id=pc viewBox="0 0 36 36"><path fill="#c0c0c0" stroke="#000" stroke-width=2 d="M4 4h28v20H4zM2 27h32v6H2z"/><path fill="#00a0a0" stroke="#000" d="M8 8h20v12H8z"/></symbol>
+<symbol id=txt viewBox="0 0 36 36"><path fill="#fff" stroke="#000" stroke-width=2 d="M7 3h22v30H7z"/><path stroke="#009" stroke-width=2 d="M11 10h14M11 15h14M11 20h14M11 25h9"/></symbol>
+<symbol id=pnt viewBox="0 0 36 36"><path fill="#f5deb3" stroke="#000" stroke-width=2 d="M3 20C3 8 16 4 26 8c9 4 8 12 2 13-5 1-5 3-4 6 1 5-21 7-21-7z"/><path fill="#d00" d="M9 15h5v5H9z"/><path fill="#00c" d="M17 10h5v5h-5z"/><path fill="#0a0" d="M12 23h5v5h-5z"/></symbol>
+<symbol id=warn viewBox="0 0 36 36"><path fill="#ffe000" stroke="#000" stroke-width=2 d="M18 3L34 32H2z"/><path d="M16 12h4v11h-4zM16 25h4v4h-4z"/></symbol>
+</defs></svg>
+<div id=stage><div id=cam><div id=desk></div>
+<div id=icons></div><div id=wins></div><div id=cards></div><div id=wins2></div>
+<div id=task class=out><div class="abs out" style="left:3px;top:4px;width:66px;height:21px;font:11px/21px B,R;padding-left:25px"><svg class=abs style="left:3px;top:3px" width=20 height=14><use href="#rh"/></svg>Iniciar</div>
+<div id=tbtns></div><div class="abs" style="right:4px;top:4px;width:74px;height:21px;line-height:21px;text-align:center;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff">04/10/1959</div></div>
+<div id=zr class=zr></div>
+<svg id=cur class=abs style="z-index:950;overflow:visible" width=18 height=28 viewBox="0 0 12 19"><path fill="#fff" stroke="#000" stroke-width=1 shape-rendering=crispEdges d="M.5.5V16.5L4.5 12.5L7 18.5L9.5 17.5L7 11.5H12z"/></svg>
+</div>
+<div id=bsod class=full style="background:#0000aa;color:#fff;font:56px/76px R;padding:280px 80px"></div>
+<div id=off class=full style="background:#000;color:#ff8a00;font:74px/96px B,R;text-align:center;padding:600px 70px"></div>
+<canvas id=noise class=full width=108 height=192 style="width:100%;height:100%;image-rendering:pixelated"></canvas>
+<div id=flash class=full style="background:#fff"></div>
+</div><div id=cap></div><div id=scan></div><div id=vig></div>
+<script>
+const $=q=>document.querySelector(q),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),L=(a,b,p)=>a+(b-a)*p;
+const io=p=>p<.5?16*p**5:1-((-2*p+2)**5)/2, sm=p=>p*p*(3-2*p), back=p=>1+2.7*(p-1)**3+1.7*(p-1)**2;
+const D=DUR_JSON;
+// inicio de cada fala
+const gap=[.5,.35,.55,.7,.45,.3,.5,.4,.5,1.0,.35];let c=0;const S=D.map((d,i)=>{c+=gap[i];const s=c;c+=d;return s}),E=S.map((s,i)=>s+D[i]);
+const END=E[10]+.7,TOT=END+2.1;
+const EV=[];const ev=(t,k)=>EV.push([t,k]);
+// ---- janelas
+const WS=[];
+function win(id,title,x,y,w,h,body,t0,t1,o={}){const d=document.createElement('div');d.className='win out';d.id=id;d.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;display:none`;
+ d.innerHTML=`<div class=tb>${title}<i><b>_</b><b>□</b><b>x</b></i></div><div style="position:relative;height:${h-24}px">${body}</div>`;(o.top?$('#wins2'):$('#wins')).append(d);WS.push({d,x,y,w,h,t0,t1,o});if(!o.mute)ev(t0,o.snd||'open');return d}
+const ICON=[['exe','Eleicao59.exe',12,70],['pc','Meu Brasil',12,10],['pnt','Paint',12,140],['fold','Zoo do Rio',12,210],['txt','motivos.txt',12,280],['bin','Lixeira',350,655]];
+ICON.forEach(([i,n,x,y],k)=>{$('#icons').insertAdjacentHTML('beforeend',`<div class=ico id=ic${k} style="left:${x}px;top:${y}px"><svg><use href="#${i}"/></svg><span>${n}</span></div>`)});
+const A0=.85; // abre apuracao
+win('w1','Apuração - São Paulo, 1959',46,170,350,262,`<div class=menu>Arquivo  Votos  Ajuda</div>
+<div class="abs in" style="left:4px;top:22px;width:336px;height:112px"><svg class=abs style="left:10px;top:10px" width=140 height=92><use href="#rh"/></svg>
+<div class=abs style="left:160px;top:16px;font:11px/19px R"><div style="font:22px/24px B,R">CACARECO</div>Cargo: vereador<br>Partido: nenhum<br><span id=esp style="padding:1px 2px">Espécie: rinoceronte</span></div></div>
+<div class="abs in" style="left:4px;top:138px;width:336px;height:96px">${['Cacareco','Humano nº 1','Humano nº 2','Humano nº 3'].map((n,i)=>`<div class=abs style="left:10px;top:${9+i*21}px">${n}</div><div class="abs bar" style="left:84px;top:${8+i*21}px;height:14px;background:${i?'#808080':'#d00000'}"></div>`).join('')}</div>`,A0,E[0]+.95);
+const nd=7;for(let i=0;i<nd;i++)win('e'+i,'Aviso',60+i*13,215+i*19,262,112,`<svg class=abs style="left:12px;top:14px" width=36 height=36><use href="#warn"/></svg><div class=abs style="left:62px;top:16px;line-height:16px">Isso aconteceu de verdade.</div><div class="btn out" style="left:90px;top:54px">OK</div>`,S[1]-.12+i*.07,E[1]+.5+(nd-i)*.035,{snd:'ding',snap:1,mute:i%2});
+const P0=E[1]+.72,P1=E[2]+.75;
+win('w2','Cacareco - Paint',40,170,352,330,`<div class=menu>Arquivo  Editar  Exibir  Imagem</div><div class="abs out" style="left:4px;top:22px;width:44px;height:240px">${Array(16).fill(0).map((_,i)=>`<div class="abs out" style="left:${3+i%2*19}px;top:${4+(i>>1)*20}px;width:19px;height:20px"></div>`).join('')}</div>
+<div class="abs in" style="left:52px;top:22px;width:290px;height:240px"><svg id=draw class=abs style="left:14px;top:38px" width=260 height=170 viewBox="0 0 260 170" shape-rendering=crispEdges></svg><div id=pname class=abs style="left:70px;top:10px;font:33px/34px B,R;color:#d00000"></div></div>
+<div class=abs style="left:6px;top:268px;width:334px;height:32px">${['#000','#808080','#800000','#808000','#008000','#008080','#000080','#800080','#fff','#c0c0c0','#f00','#ff0','#0f0','#0ff','#00f','#f0f'].map((k,i)=>`<div class="abs" style="left:${46+(i%8)*17}px;top:${(i>>3)*16}px;width:15px;height:15px;background:${k};box-shadow:inset 1px 1px #808080"></div>`).join('')}</div>`,P0,S[3]-.28);
+$('#draw').innerHTML=$('#rh').innerHTML;const dp=[...$('#draw').querySelectorAll('path')],main=dp[0],ML=main.getTotalLength(),DL=dp[1].getTotalLength();
+win('w3','Copiando...',46,250,340,176,`<svg class=abs style="left:22px;top:16px" width=64 height=64><use href="#fold"/></svg><svg class=abs style="left:250px;top:16px" width=64 height=64><use href="#fold"/></svg><div class=abs style="left:26px;top:82px">Zoo do Rio</div><div class=abs style="left:232px;top:82px">Zoo de São Paulo</div>
+<svg id=fly class=abs width=72 height=47><use href="#rh"/></svg><div class=abs style="left:12px;top:104px">Emprestando 1 rinoceronte</div><div class="abs in" style="left:12px;top:122px;width:216px;height:20px" id=prog></div><div class="btn out" style="left:242px;top:120px">Cancelar</div>`,S[3]-.2,E[3]+.3);
+const NT1='PROMESSAS DOS POLÍTICOS:\n- tudo\n- mais um pouco\n\n',NT2='PROMESSAS DA CACARECO:\n- nenhuma\n\nVOTO: CACARECO!!!';
+win('w4','motivos.txt - Bloco de Notas',50,180,336,270,`<div class=menu>Arquivo  Editar  Pesquisar  Ajuda</div><div class="abs in" style="left:2px;top:20px;width:326px;height:224px;padding:8px"><pre id=note style="font:16px/21px R"></pre></div>`,S[4]-.2,S[6]-.25);
+win('w5','Urna',86,70,260,110,`<div class=abs style="left:12px;top:10px">Votos para CACARECO:</div><div id=cnt class="abs in" style="left:12px;top:28px;width:230px;height:46px;font:33px/46px B,R;text-align:center;color:#d00000"></div>`,S[6]+1.0,S[8]+1.75,{top:1});
+win('w6','Confirmar exclusão de votos',66,300,306,126,`<svg class=abs style="left:12px;top:16px" width=40 height=40><use href="#bin"/></svg><div class=abs style="left:66px;top:16px;line-height:17px">A Justiça quer anular todos<br>os votos da Cacareco. Continuar?</div><div id=sim class="btn out" style="left:64px;top:68px">Sim</div><div class="btn out" style="left:152px;top:68px">Não</div>`,S[8]-.2,S[8]+1.05,{top:1,snd:'ding'});
+win('w7','Eleitor de 1959',36,250,360,186,`<svg class=abs style="left:10px;top:22px" width=100 height=66><use href="#rh"/></svg><div class=abs id=quote style="left:122px;top:14px;font:22px/25px B,R;width:230px"></div><div class=abs style="left:122px;top:118px;color:#444;display:none">frase citada na revista Time</div><div id=conc class="btn out" style="left:140px;top:132px">Concordo</div>`,S[10]-.25,END,{top:1,snd:'ding'});
+// ---- cedulas estilo paciencia
+const CARDS=[];const C0=S[6]+.9,C1=S[8]-.35;(function(){let x=330,y=90,vx=-2.6,vy=0,n=0;const N=230;let h=7;const r=()=>(h=(h*16807)%2147483647)/2147483647;
+for(let i=0;i<N;i++){const d=document.createElement('div');d.className='abs out';d.style.cssText=`left:${x}px;top:${y}px;width:82px;height:58px;display:none`;d.innerHTML='<div class=tb style="height:13px;margin:2px;font-size:11px">Cédula</div><div class=abs style="left:8px;top:19px;width:11px;height:11px;background:#fff;box-shadow:inset 1px 1px #808080;font:11px/11px B,R;text-align:center">x</div><div class=abs style="left:23px;top:19px">Cacareco</div><svg class=abs style="left:28px;top:32px" width=32 height=21><use href="#rh"/></svg>';
+$('#cards').append(d);CARDS.push({d,x,y,t:C0+(C1-C0)*Math.pow(i/N,.85)});x+=vx*2.4;vy+=1.5;y+=vy*1.5;if(y>676){y=676;vy=-Math.abs(vy)*.86}if(x<-70||x>440){x=r()*330+10;y=60+r()*160;vx=(r()>.5?1:-1)*(1.8+r()*2.5);vy=0}}})();
+for(let t=C0;t<C1;t+=.11)ev(t,'card');
+// ---- camera [inicio,dur,cx,cy,z]
+const K=[[0,0,62,100,3.3],[A0-.1,.55,221,301,1.17],[S[0]+1.75,.5,150,240,2.1],[S[0]+3.1,.45,285,262,2.7],[E[0]-1.0,.5,150,355,1.95],[E[0]+.05,.4,221,320,1.1],
+[S[1]+.12,.25,225,300,1.55],[P0-.1,.5,216,335,1.2],[P0+.55,.4,250,345,1.75],[E[2]+.15,.4,240,300,1.5],[S[3]-.35,.45,216,338,1.24],[S[3]+.55,.45,110,310,2.3],[S[3]+1.55,1.05,300,310,2.3],[E[3]-.15,.45,216,338,1.2],
+[S[4]-.3,.45,218,315,1.22],[S[4]+.5,.4,160,260,2.0],[S[5]-.2,.5,165,340,2.0],[E[5]-.75,.3,160,372,2.9],[S[6]-.3,.5,216,340,1],[S[7]-.2,.4,216,140,1.5],[S[7]+1.5,.35,216,128,1.75],[S[7]+2.6,.5,216,340,1],
+[S[8]-.25,.35,219,363,1.35],[S[8]+.45,.3,190,385,2.1],[S[8]+1.1,.4,300,560,1.3],[S[10]-.3,.35,216,343,1.16],[S[10]+.5,1.6,225,335,1.34],[E[10]+.05,.35,216,395,1.9]];
+function cam(t){let p=[62,100,3.3];for(const k of K){if(t<k[0])break;const q=k[1]?io(cl((t-k[0])/k[1])):1;p=[L(p[0],k[2],q),L(p[1],k[3],q),Math.exp(L(Math.log(p[2]),Math.log(k[4]),q))]}
+ p[2]*=1+.006*Math.sin(t*1.7);p[0]+=1.2*Math.sin(t*1.1);p[1]+=1.2*Math.cos(t*.9);return p}
+K.forEach(k=>k[1]&&k[1]<.9&&ev(k[0]+k[1]*.25,'whoosh'));
+// ---- cursor [inicio,dur,x,y,curva]
+const box=[106,255];// origem do desenho no mundo (w2)
+const DX=40+3+52+14,DY=170+21+22+38;const D0=P0+.45,D1=E[2]+.05;
+const U=[[0,0,110,150,0],[.05,.42,42,92,25],[A0+.25,.6,300,330,60],[S[0]+2.9,.5,330,262,-30],[E[0]-.6,.5,384,182,40],[S[1]+.1,.35,275,427,40],[P0-.02,.3,DX+14,DY+88,20],[D1,.25,DX+170,DY+90,20],[S[3]-.3,.4,100,300,30],[S[3]+.7,1.6,300,290,-50],[E[3]-.1,.35,378,262,10],[S[4]-.2,.5,290,420,-40],[S[6]-.5,.25,376,192,20],[S[6]+.1,.7,360,110,70],[S[7]+.2,.5,330,160,40],[S[8]-.1,.55,174,400,-60],[S[8]+1.05,.45,385,675,50],[S[10]-.1,.5,300,350,-50],[E[10]-.35,.4,222,416,30]];
+const LOOP=[[S[0]+1.2,S[0]+2.7,22,2],[S[4]+.5,S[5]+.2,12,2],[S[7]+.9,S[7]+2.9,34,3],[S[10]+.5,S[10]+1.9,20,2]];
+function curs(t){let p=[110,150];for(const k of U){if(t<k[0])break;const q=k[1]?sm(cl((t-k[0])/k[1])):1;const a=Math.sin(Math.PI*q)*k[4]*(q<1?1:0);const dx=k[2]-p[0],dy=k[3]-p[1],l=Math.hypot(dx,dy)||1;p=[L(p[0],k[2],q)-dy/l*a,L(p[1],k[3],q)+dx/l*a]}
+ for(const[a,b,r,n]of LOOP)if(t>a&&t<b){const q=(t-a)/(b-a),th=q*n*6.2832,e=Math.sin(Math.PI*q);p[0]+=r*e*Math.cos(th);p[1]+=r*e*Math.sin(th)}
+ if(t>D0&&t<D1){const q=(t-D0)/(D1-D0);const g=q<.8?main.getPointAtLength(ML*q/.8):dp[1].getPointAtLength(DL*(q-.8)/.2);p=[DX+g.x,DY+g.y]}return p}
+const CL=[.5,.66,E[0]+.0,E[1]+.5,D1+.28,E[3]+.28,S[6]-.27,S[8]+.85,E[10]+.3];CL.forEach(t=>ev(t,'click'));
+ev(D0,'draw:'+(D1-D0));ev(S[8]+.95,'trash');
+const B0=S[8]+2.0,B1=S[10]-.28;ev(B0,'crash');ev(END,'off');ev(S[0]+.95,'rise');
+const B_TXT='CACARECO\n\nOcorreu um erro fatal na\ndemocracia em 0E:1959.\n\nVotos da rinoceronte: NULOS\nRinoceronte empossada: NÃO\n\n* Pressione qualquer tecla\n  para eleger um humano.\n\n  _';
+for(let t=S[4]+.15;t<E[5]-.1;t+=.075)ev(t,'key');
+const FX=[[P0-.12,.16],[S[4]-.3,.16],[B0-.14,.22],[B1-.02,.16],[END-.08,.14]];FX.forEach(f=>ev(f[0],'glitch'));
+// ---- legendas
+const CAP=[[0,['Em <em>1959</em>,','uma <em>rinoceronte</em>','foi a <em>mais votada</em>','pra vereador','em <em>São Paulo</em>.']],[1,['<em>Sério.</em>']],[2,['O nome dela era','<em>Cacareco</em>.']],[3,['Ela era do','<em>zoológico do Rio</em>,','emprestada','pro de <em>São Paulo</em>.']],[4,['O povo tava de','<em>saco cheio</em>','dos políticos.']],[5,['Aí surgiu a ideia:','e se a gente','<em>votar nela?</em>']],[6,['O voto era no papel.','E a cidade encheu','a urna de <em>Cacareco</em>.']],[7,['Foram uns','<em>100 mil votos</em>.','Mais que qualquer','<em>candidato humano</em>.']],[8,['A Justiça','<em>anulou tudo</em>.']],[9,['Mas um eleitor','<em>resumiu bem:</em>']],[10,['Melhor eleger um','<em>rinoceronte</em>','do que um <em>asno</em>.']]];
+const SUB=[];CAP.forEach(([i,a])=>{const n=a.map(x=>x.replace(/<.*?>/g,'').length+3+(/1959|100 mil/.test(x)?14:0)),s=n.reduce((p,q)=>p+q);let u=S[i];a.forEach((x,j)=>{const d=D[i]*n[j]/s;SUB.push([u,j==a.length-1?E[i]+.2:u+d,x]);u+=d})});
+let seed=1;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function render(t){seed=1+Math.floor(t*30)*7919%2147483646;
+ const c=cam(t),c2=cam(t+.016),z=c[2]*2.5;let sx=0;
+ const fx=FX.find(f=>t>=f[0]&&t<f[0]+f[1]);if(fx)sx=(rnd()-.5)*90;
+ $('#cam').style.transform=`translate(${540-c[0]*z+sx}px,${850-c[1]*z}px) scale(${z})`;
+ const vx=Math.abs((c2[0]-c[0])*z),vy=Math.abs((c2[1]-c[1])*z),vz=Math.abs(Math.log(c2[2]/c[2]))*260;const bx=Math.min(26,vx*.3+vz*.25),by=Math.min(26,vy*.3+vz*.25);
+ $('#mbg').setAttribute('stdDeviation',`${bx.toFixed(1)} ${by.toFixed(1)}`);$('#cam').style.filter='';$('#stage').style.filter=bx+by>2?'url(#mb)':'';
+ $('#zr').style.display='none';
+ for(const w of WS){const on=t>=w.t0&&t<w.t1;w.d.style.display=on?'':'none';if(!on)continue;if(w.o.snap){w.d.style.transform='';continue}
+  const a=cl((t-w.t0)/.2),b=cl((w.t1-t)/.12);w.d.style.transform=`scale(${(a<1?L(.3,1,back(a)):1)*L(.2,1,b)})`}
+ $('#ic0').classList.toggle('sel',t>.48&&t<A0+.1);$('#ic4').classList.toggle('sel',t>S[4]-.3&&t<S[4]);
+ document.querySelectorAll('.bar').forEach((b,i)=>{b.style.width=(i?[0,74,58,41][i]*cl((t-A0-.3)/.6):236*sm(cl((t-S[0]-.95-0)/1.2)) )+'px'});
+ {const h=t>S[0]+3.3;$('#esp').style.background=h?'#000080':'';$('#esp').style.color=h?'#fff':''}
+ const q=cl((t-D0)/(D1-D0));main.style.strokeDasharray=ML;main.style.strokeDashoffset=ML*(1-cl(q/.8));dp[1].style.strokeDasharray=DL;dp[1].style.strokeDashoffset=DL*(1-cl((q-.8)/.2));main.style.fill=t>D1+.28?'#9a9a9a':'none';$('#draw circle').style.display=q>.95?'':'none';
+ $('#pname').textContent='CACARECO'.slice(0,Math.floor(cl((t-S[2]-.75*D[2]*.8)/.5)*8));
+ {const p=(((t-S[3])/1.1)%1+1)%1,f=$('#fly').style;f.left=L(20,246,p)+'px';f.top=(28-70*p*(1-p)*1.6)+'px';f.transform=`scaleX(-1) rotate(${Math.sin(p*9)*14}deg)`;const n=Math.floor(cl((t-S[3])/(D[3]))*19);if($('#prog').childElementCount!=n)$('#prog').innerHTML=Array(n).fill(0).map((_,i)=>`<div class=abs style="left:${4+i*11}px;top:4px;width:9px;height:12px;background:#000080"></div>`).join('')}
+ {const a=Math.floor(cl((t-S[4]-.15)/(D[4]-.1))*NT1.length),b=Math.floor(cl((t-S[5]+.1)/(D[5]-.2))*NT2.length);$('#note').textContent=NT1.slice(0,a)+(a==NT1.length?NT2.slice(0,b):'')+(t%.5<.3?'|':'')}
+ CARDS.forEach((k,i)=>{const gone=S[8]+1.15+((i*37)%230)/230*.55,on=t>=k.t&&t<gone+.3;k.d.style.display=on?'':'none';if(on){const g=cl((t-gone)/.3);k.d.style.transform=g?`translate(${(346-k.x)*g*g}px,${(640-k.y)*g*g}px) scale(${1-.9*g}) rotate(${g*200}deg)`:''}});
+ {const p=cl((t-S[6]-1.1)/(S[7]+1.2-S[6]-1.1)),v=Math.floor(sm(p)*99000/37)*37;$('#cnt').textContent=t>S[8]+1.1?'NULO':p>=1?'~100.000':v.toLocaleString('pt-BR')}
+ $('#sim').classList.toggle('dn',t>S[8]+.83);$('#conc').classList.toggle('dn',t>E[10]+.28);
+ {const s='Melhor eleger um rinoceronte do que um asno.';$('#quote').textContent='"'+s.slice(0,Math.floor(cl((t-S[10])/(D[10]*.92))*s.length))+(t>E[10]-.15?'"':'')}
+ const u=curs(t),ck=CL.some(x=>t>=x&&t<x+.1)?.78:1;const cs=$('#cur').style;cs.left=u[0]+'px';cs.top=u[1]+'px';cs.transformOrigin='0 0';cs.transform=`scale(${ck*Math.max(.62,1.5/c[2]**.5)})`;
+ const bs=t>=B0&&t<B1;$('#bsod').style.display=bs?'block':'none';if(bs){$('#bsod').innerHTML='<pre></pre>';$('#bsod pre').textContent=B_TXT.slice(0,Math.floor((t-B0)*260));$('#bsod').style.transform=`scale(${1+.04*(t-B0)})`}
+ const of=t>=END;$('#off').style.display=of?'block':'none';$('#off').innerHTML='Agora é seguro<br>desligar o seu<br>político.';
+ const nz=$('#noise');nz.style.display=fx?'block':'none';if(fx){const g=nz.getContext('2d');g.clearRect(0,0,108,192);for(let i=0;i<26;i++){g.fillStyle=['#0ff','#f0f','#fff','#000','#008080','#000080'][Math.floor(rnd()*6)];g.fillRect(rnd()*108-20,rnd()*192,rnd()*90,1+rnd()*7)}}
+ const fl=CL.slice(0,0);$('#flash').style.display='none';
+ const s=SUB.find(x=>t>=x[0]&&t<x[1]);const cp=$('#cap');if(s){const a=cl((t-s[0])/.12);cp.innerHTML=s[2];cp.style.transform=`scale(${L(.7,1,back(a))})`}else cp.innerHTML='';
+}
+window.META=()=>({TOT,S,E,EV});
+</script>
