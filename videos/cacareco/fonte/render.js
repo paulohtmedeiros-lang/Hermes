@@ -1,5 +1,5 @@
 const {chromium}=require('/opt/node-tools/node_modules/playwright');const fs=require('fs');const w=__dirname;
-const dur=[...Array(11).keys()].map(i=>(fs.statSync(`${w}/v${i}.wav`).size-44)/2/22050);
+const dur=[...Array(11).keys()].map(i=>(fs.statSync(`${w}/v${i}.wav`).size-44)/2/44100);
 fs.writeFileSync(w+'/out.html',fs.readFileSync(w+'/index.html','utf8').replace('DUR_JSON',JSON.stringify(dur)));
 (async()=>{const b=await chromium.launch();const mk=async()=>{const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+w+'/out.html');await p.evaluate(()=>Promise.all([document.fonts.load('11px R'),document.fonts.load('11px B')]));return p};
 const p0=await mk();const m=await p0.evaluate(()=>META());fs.writeFileSync(w+'/meta.json',JSON.stringify(m));console.log('TOT',m.TOT,m.S.map(x=>x.toFixed(2)).join(' '));
